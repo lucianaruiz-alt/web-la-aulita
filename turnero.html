@@ -197,7 +197,7 @@
         }
 
         td {
-            padding: 7px;
+            padding: 6px;
             border: 1px solid #F1F5F9;
             background-color: #fff;
         }
@@ -206,25 +206,24 @@
             font-weight: 600;
             background-color: #FFF8E7;
             color: var(--texto);
-            font-size: 0.88rem;
+            font-size: 0.85rem;
         }
 
         /* Fichas del Bingo */
         .ficha {
             width: 100%;
-            padding: 9px 6px;
+            padding: 7px 6px;
             border: none;
-            border-radius: 12px;
+            border-radius: 10px;
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
+            gap: 4px;
         }
 
         .ficha.libre {
@@ -259,7 +258,7 @@
         }
 
         .ficha span.icono {
-            font-size: 0.95rem;
+            font-size: 0.88rem;
         }
 
         .separador-turno td {
@@ -267,7 +266,7 @@
             color: #B45309;
             font-family: 'Fredoka', sans-serif;
             font-size: 0.82rem;
-            padding: 5px;
+            padding: 6px;
             letter-spacing: 0.5px;
         }
 
@@ -451,11 +450,11 @@
 
     <!-- Panel de edición para Mimi -->
     <div id="bannerAdmin" class="banner-admin">
-        👩‍🏫 <strong>Modo Profe Mimi Activado:</strong> Hacé clic en los casilleros de cualquier semana para cambiarlos entre <em>Libre</em> y <em>Ocupado</em>.<br>
-        Cuando termines, tocá el botón de abajo y pegalo en tu <code>index.html</code> de GitHub:
+        👩‍🏫 <strong>Modo Profe Mimi Activado:</strong> Hacé clic en los casilleros de cualquier semana para cambiarlos entre <em>Libre</em>, <em>Ocupado</em> y <em>No disponible</em>.<br>
+        Cuando termines, tocá el botón de abajo y pegalo en tu <code>turnero.html</code> de GitHub:
         <br>
         <button class="btn-copiar-codigo" onclick="copiarCodigoActualizado()">📋 Copiar código actualizado para GitHub</button>
-        <div id="avisoCopiado" style="display:none; color:#047857; font-weight:600; margin-top:6px;">✅ ¡Copiado! Ahora entrá a GitHub, editá index.html, pegá y guardá.</div>
+        <div id="avisoCopiado" style="display:none; color:#047857; font-weight:600; margin-top:6px;">✅ ¡Copiado! Ahora entrá a GitHub, editá turnero.html, pegá y guardá.</div>
     </div>
 
     <div class="leyenda">
@@ -528,15 +527,29 @@
 </div>
 
 <script id="datos-turnero">
+    // Cambiá tu número real acá (549 + código de área sin 0 + número sin 15)
     const TELEFONO_MIMI = "5493547661629";
     const CLAVE_MIMI = "mimi123";
     const MES_ACTUAL = "Diciembre 2026";
 
-    // Plantilla base de una semana típica de Mimi
+    // Semana inicial al abrir la web: 0 = Semana 1, 1 = Semana 2, 2 = Semana 3, etc.
+    const SEMANA_INICIAL = 0;
+
     function crearSemanaBase() {
         return [
+            // TURNO MAÑANA (cada 30 min de 9:00 a 11:00)
             {
                 hora: "09:00 hs",
+                turno: "manana",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "09:30 hs",
+                turno: "manana",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "10:00 hs",
                 turno: "manana",
                 dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
             },
@@ -546,24 +559,70 @@
                 dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
             },
             {
-                hora: "14:30 hs",
+                hora: "11:00 hs",
+                turno: "manana",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+
+            // TURNO TARDE (cada 30 min de 15:00 a 20:00; Lunes y Miércoles ocupados desde 19:30)
+            {
+                hora: "15:00 hs",
                 turno: "tarde",
-                dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "15:30 hs",
+                turno: "tarde",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
             },
             {
                 hora: "16:00 hs",
                 turno: "tarde",
-                dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "16:30 hs",
+                turno: "tarde",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "17:00 hs",
+                turno: "tarde",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
             },
             {
                 hora: "17:30 hs",
                 turno: "tarde",
-                dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "18:00 hs",
+                turno: "tarde",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "18:30 hs",
+                turno: "tarde",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "19:00 hs",
+                turno: "tarde",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "19:30 hs",
+                turno: "tarde",
+                dias: { Lunes: "ocupado", Martes: "libre", Miércoles: "ocupado", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "20:00 hs",
+                turno: "tarde",
+                dias: { Lunes: "ocupado", Martes: "libre", Miércoles: "ocupado", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
             }
         ];
     }
 
-    // DATOS MENSUALES (Semanas del mes)
     let semanasMes = [
         {
             titulo: "Semana 1 (30 Nov al 5 Dic)",
@@ -595,7 +654,7 @@
 
 <script>
     const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-    let indiceSemanaActual = 0;
+    let indiceSemanaActual = SEMANA_INICIAL;
     let diaActual = "";
     let fechaActual = "";
     let horaActual = "";
@@ -617,7 +676,6 @@
         document.getElementById("btnAnterior").disabled = (indiceSemanaActual === 0);
         document.getElementById("btnSiguiente").disabled = (indiceSemanaActual === semanasMes.length - 1);
 
-        // Dibujar encabezados con fechas
         const trHead = document.getElementById("encabezado-dias");
         trHead.innerHTML = `<th>Horario</th>`;
         diasSemana.forEach(dia => {
@@ -625,7 +683,6 @@
             trHead.innerHTML += `<th>${dia}<span class="fecha-dia">${fecha}</span></th>`;
         });
 
-        // Dibujar filas
         const tbody = document.getElementById("grilla-turnos");
         tbody.innerHTML = "";
         let separadorPuesto = false;
@@ -634,7 +691,7 @@
             if (fila.turno === "tarde" && !separadorPuesto) {
                 const trSep = document.createElement("tr");
                 trSep.className = "separador-turno";
-                trSep.innerHTML = `<td colspan="7">☀️ TURNO SIESTA / TARDE ☀️</td>`;
+                trSep.innerHTML = `<td colspan="7">☀️ TURNO TARDE ☀️</td>`;
                 tbody.appendChild(trSep);
                 separadorPuesto = true;
             }
@@ -703,14 +760,13 @@
             return;
         }
 
-        const mensaje = `Holaa! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar el turno del *${diaActual} ${fechaActual} a las ${horaActual}* para *${materia}*. ¿Sigue disponible?`;
+        const mensaje = `¡Hola profe Mimi! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar el turno del *${diaActual} ${fechaActual} a las ${horaActual}* para *${materia}*. ¿Sigue disponible?`;
         const url = `https://wa.me/${TELEFONO_MIMI}?text=${encodeURIComponent(mensaje)}`;
         
         window.open(url, "_blank");
         cerrarModal();
     }
 
-    // Control de contraseña y modo edición
     function abrirLoginAdmin() {
         if (modoAdmin) {
             modoAdmin = false;
@@ -742,18 +798,17 @@
         }
     }
 
-    // Genera el código HTML completo con los cambios marcados por Mimi
     function copiarCodigoActualizado() {
         const scriptDatos = document.getElementById("datos-turnero");
         scriptDatos.textContent = `
     const TELEFONO_MIMI = "${TELEFONO_MIMI}";
     const CLAVE_MIMI = "${CLAVE_MIMI}";
     const MES_ACTUAL = "${MES_ACTUAL}";
+    const SEMANA_INICIAL = ${indiceSemanaActual};
 
     let semanasMes = ${JSON.stringify(semanasMes, null, 8)};
         `;
 
-        // Restaurar estado cerrado antes de exportar el HTML limpio
         const banner = document.getElementById("bannerAdmin");
         const cont = document.getElementById("contenedorPrincipal");
         const candado = document.getElementById("btnCandado");
@@ -764,7 +819,6 @@
 
         const htmlCompleto = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 
-        // Volver a mostrar el panel de edición a Mimi
         banner.style.display = "block";
         cont.classList.add("modo-edicion-activo");
         candado.textContent = "🔓";
