@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnero Mensual - La Aulita de Mimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-crema: #FFFDF7;
+            --coral: #FF6B6B;
+            --amarillo: #FFD166;
+            --menta: #06D6A0;
+            --menta-hover: #05b888;
+            --azul: #118AB2;
+            --texto: #2B2D42;
+            --gris-claro: #EDF2F4;
+            --gris-texto: #8D99AE;
+            --rojo-ocupado: #EF476F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-crema);
+            color: var(--texto);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 920px;
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border: 3px solid var(--amarillo);
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--coral);
+            font-size: 1.9rem;
+            margin-bottom: 4px;
+        }
+
+        .subtitulo {
+            font-size: 0.92rem;
+            color: #555;
+        }
+
+        /* Navegador de Semanas del Mes */
+        .selector-mes-semana {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            background: #FFF8E7;
+            padding: 14px;
+            border-radius: 18px;
+            border: 2px solid #FDE68A;
+        }
+
+        .titulo-mes {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            color: var(--azul);
+            letter-spacing: 0.5px;
+        }
+
+        .controles-semana {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav-semana {
+            background: var(--azul);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-nav-semana:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-nav-semana:disabled {
+            background: #CBD5E1;
+            cursor: not-allowed;
+        }
+
+        .etiqueta-semana {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--texto);
+            background: white;
+            padding: 7px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #FDE68A;
+            min-width: 220px;
+            text-align: center;
+        }
+
+        /* Leyenda de colores */
+        .leyenda {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .item-leyenda {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .punto {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .punto.libre { background-color: var(--menta); }
+        .punto.ocupado { background-color: var(--rojo-ocupado); }
+        .punto.actividad { background-color: #CBD5E1; }
+
+        /* Tabla */
+        .tabla-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 2px solid #F1F5F9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--azul);
+            color: white;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            padding: 10px 6px;
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+
+        th span.fecha-dia {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        th:first-child {
+            background-color: var(--coral);
+            width: 105px;
+        }
+
+        td {
+            padding: 7px;
+            border: 1px solid #F1F5F9;
+            background-color: #fff;
+        }
+
+        .hora-col {
+            font-weight: 600;
+            background-color: #FFF8E7;
+            color: var(--texto);
+            font-size: 0.88rem;
+        }
+
+        /* Fichas del Bingo */
+        .ficha {
+            width: 100%;
+            padding: 9px 6px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .ficha.libre {
+            background-color: var(--menta);
+            color: #fff;
+            box-shadow: 0 3px 0 #049c74;
+        }
+
+        .ficha.libre:hover {
+            background-color: var(--menta-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #049c74;
+        }
+
+        .ficha.ocupado {
+            background-color: #FFE5EC;
+            color: var(--rojo-ocupado);
+            border: 1.5px dashed var(--rojo-ocupado);
+            cursor: not-allowed;
+        }
+
+        .ficha.actividad {
+            background-color: var(--gris-claro);
+            color: var(--gris-texto);
+            cursor: not-allowed;
+            font-weight: 400;
+            font-size: 0.75rem;
+        }
+
+        .modo-edicion-activo .ficha {
+            cursor: pointer !important;
+        }
+
+        .ficha span.icono {
+            font-size: 0.95rem;
+        }
+
+        .separador-turno td {
+            background-color: #FEF3C7;
+            color: #B45309;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.82rem;
+            padding: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modales */
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(43, 45, 66, 0.6);
+            backdrop-filter: blur(3px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-caja {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+            border: 4px solid var(--menta);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: pop 0.25s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-caja h2 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--azul);
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+
+        .badge-turno {
+            display: inline-block;
+            background: #FFF3CD;
+            color: #856404;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+        }
+
+        .campo {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .campo input:focus, .campo select:focus {
+            outline: none;
+            border-color: var(--azul);
+        }
+
+        .botones-modal {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn-cancelar {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #EDF2F4;
+            color: #555;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-wsp {
+            flex: 2;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #25D366;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 0 #1da851;
+        }
+
+        .error-msg {
+            color: var(--rojo-ocupado);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* Modo Admin Mimi */
+        .btn-admin {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 1rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .btn-admin:hover { opacity: 1; }
+
+        .banner-admin {
+            display: none;
+            background: #FFF3CD;
+            border: 2px solid #F59E0B;
+            color: #78350F;
+            padding: 14px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .btn-copiar-codigo {
+            margin-top: 10px;
+            background: var(--coral);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #d64545;
+        }
+        .btn-copiar-codigo:hover {
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor" id="contenedorPrincipal">
+    <button class="btn-admin" id="btnCandado" onclick="abrirLoginAdmin()" title="Modo Profe Mimi">🔒</button>
+
+    <header>
+        <h1>🎯 Turnero de La Aulita</h1>
+        <p class="subtitulo">Elegí la semana y tocá un casillero <strong>Libre</strong> para pedir tu clase</p>
+    </header>
+
+    <!-- Selector de Semanas del Mes -->
+    <div class="selector-mes-semana">
+        <div class="titulo-mes" id="tituloMes">📆 Diciembre 2026</div>
+        <div class="controles-semana">
+            <button class="btn-nav-semana" id="btnAnterior" onclick="cambiarSemana(-1)">◀ Anterior</button>
+            <div class="etiqueta-semana" id="etiquetaSemana">Semana 1</div>
+            <button class="btn-nav-semana" id="btnSiguiente" onclick="cambiarSemana(1)">Siguiente ▶</button>
+        </div>
+    </div>
+
+    <!-- Panel de edición para Mimi -->
+    <div id="bannerAdmin" class="banner-admin">
+        👩‍🏫 <strong>Modo Profe Mimi Activado:</strong> Hacé clic en los casilleros de cualquier semana para cambiarlos entre <em>Libre</em> y <em>Ocupado</em>.<br>
+        Cuando termines, tocá el botón de abajo y pegalo en tu <code>index.html</code> de GitHub:
+        <br>
+        <button class="btn-copiar-codigo" onclick="copiarCodigoActualizado()">📋 Copiar código actualizado para GitHub</button>
+        <div id="avisoCopiado" style="display:none; color:#047857; font-weight:600; margin-top:6px;">✅ ¡Copiado! Ahora entrá a GitHub, editá index.html, pegá y guardá.</div>
+    </div>
+
+    <div class="leyenda">
+        <div class="item-leyenda"><span class="punto libre"></span> Disponible (¡Hacé clic!)</div>
+        <div class="item-leyenda"><span class="punto ocupado"></span> Reservado</div>
+        <div class="item-leyenda"><span class="punto actividad"></span> No disponible</div>
+    </div>
+
+    <div class="tabla-scroll">
+        <table>
+            <thead>
+                <tr id="encabezado-dias">
+                    <!-- Se genera con las fechas de cada semana -->
+                </tr>
+            </thead>
+            <tbody id="grilla-turnos">
+                <!-- Se genera automáticamente -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Ventana emergente para reservar -->
+<div class="modal-fondo" id="modalReserva">
+    <div class="modal-caja">
+        <h2>¡Qué bueno verte! ✏️</h2>
+        <div class="badge-turno" id="textoTurnoSeleccionado">Lunes - 10:00 hs</div>
+
+        <div class="campo">
+            <label for="nombreAlumno">¿Cómo te llamás?</label>
+            <input type="text" id="nombreAlumno" placeholder="Ej: Lucas (o mamá de Sofía)">
+            <div class="error-msg" id="errorNombre">Por favor escribí un nombre 😊</div>
+        </div>
+
+        <div class="campo">
+            <label for="nivelMateria">Nivel y materia:</label>
+            <select id="nivelMateria">
+                <option value="Primaria - Matemática">Primaria - Matemática</option>
+                <option value="Primaria - Lengua / Lectura">Primaria - Lengua / Lectura</option>
+                <option value="Secundaria - Matemática">Secundaria - Matemática</option>
+                <option value="Secundaria - Física">Secundaria - Física</option>
+                <option value="Secundaria - Química (con material)">Secundaria - Química (con material)</option>
+                <option value="Secundaria - Programación Python">Secundaria - Programación Python</option>
+                <option value="Secundaria - Otra materia (con material)">Secundaria - Otra materia (con material)</option>
+                <option value="Facultad - Ingreso Universitario">Facultad - Ingreso Universitario</option>
+            </select>
+        </div>
+
+        <div class="botones-modal">
+            <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+            <button class="btn-wsp" onclick="enviarWhatsApp()">Pedir por WhatsApp 💬</button>
+        </div>
+    </div>
+</div>
+
+<!-- Ventana emergente de contraseña para Mimi -->
+<div class="modal-fondo" id="modalPassword">
+    <div class="modal-caja" style="border-color: var(--coral); max-width: 340px;">
+        <h2 style="color: var(--coral);">Acceso Profe Mimi 🔑</h2>
+        <p style="font-size: 0.85rem; color: #555; margin-bottom: 12px;">Ingresá tu clave para editar los turnos del mes:</p>
+        <div class="campo">
+            <input type="password" id="inputClaveAdmin" placeholder="Contraseña..." onkeydown="if(event.key==='Enter') verificarClave()">
+            <div class="error-msg" id="errorClave">Contraseña incorrecta ❌</div>
+        </div>
+        <div class="botones-modal">
+            <button class="btn-cancelar" onclick="cerrarModalPassword()">Cerrar</button>
+            <button class="btn-wsp" style="background: var(--coral); box-shadow: 0 3px 0 #d64545;" onclick="verificarClave()">Entrar</button>
+        </div>
+    </div>
+</div>
+
+<script id="datos-turnero">
+    const TELEFONO_MIMI = "5493548888884";
+    const CLAVE_MIMI = "mimi123";
+    const MES_ACTUAL = "Diciembre 2026";
+
+    // Plantilla base de una semana típica de Mimi
+    function crearSemanaBase() {
+        return [
+            {
+                hora: "09:00 hs",
+                turno: "manana",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "10:30 hs",
+                turno: "manana",
+                dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "libre" }
+            },
+            {
+                hora: "14:30 hs",
+                turno: "tarde",
+                dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+            },
+            {
+                hora: "16:00 hs",
+                turno: "tarde",
+                dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+            },
+            {
+                hora: "17:30 hs",
+                turno: "tarde",
+                dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+            }
+        ];
+    }
+
+    // DATOS MENSUALES (Semanas del mes)
+    let semanasMes = [
+        {
+            titulo: "Semana 1 (30 Nov al 5 Dic)",
+            fechas: { Lunes: "30/11", Martes: "1/12", Miércoles: "2/12", Jueves: "3/12", Viernes: "4/12", Sábado: "5/12" },
+            horarios: crearSemanaBase()
+        },
+        {
+            titulo: "Semana 2 (7 al 12 Dic)",
+            fechas: { Lunes: "7/12", Martes: "8/12", Miércoles: "9/12", Jueves: "10/12", Viernes: "11/12", Sábado: "12/12" },
+            horarios: crearSemanaBase()
+        },
+        {
+            titulo: "Semana 3 (14 al 19 Dic)",
+            fechas: { Lunes: "14/12", Martes: "15/12", Miércoles: "16/12", Jueves: "17/12", Viernes: "18/12", Sábado: "19/12" },
+            horarios: crearSemanaBase()
+        },
+        {
+            titulo: "Semana 4 (21 al 26 Dic)",
+            fechas: { Lunes: "21/12", Martes: "22/12", Miércoles: "23/12", Jueves: "24/12", Viernes: "25/12", Sábado: "26/12" },
+            horarios: crearSemanaBase()
+        },
+        {
+            titulo: "Semana 5 (28 Dic al 2 Ene)",
+            fechas: { Lunes: "28/12", Martes: "29/12", Miércoles: "30/12", Jueves: "31/12", Viernes: "1/1", Sábado: "2/1" },
+            horarios: crearSemanaBase()
+        }
+    ];
+</script>
+
+<script>
+    const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    let indiceSemanaActual = 0;
+    let diaActual = "";
+    let fechaActual = "";
+    let horaActual = "";
+    let modoAdmin = false;
+
+    document.getElementById("tituloMes").textContent = "📆 " + MES_ACTUAL;
+
+    function cambiarSemana(direccion) {
+        const nuevoIndice = indiceSemanaActual + direccion;
+        if (nuevoIndice >= 0 && nuevoIndice < semanasMes.length) {
+            indiceSemanaActual = nuevoIndice;
+            dibujarGrilla();
+        }
+    }
+
+    function dibujarGrilla() {
+        const semana = semanasMes[indiceSemanaActual];
+        document.getElementById("etiquetaSemana").textContent = semana.titulo;
+        document.getElementById("btnAnterior").disabled = (indiceSemanaActual === 0);
+        document.getElementById("btnSiguiente").disabled = (indiceSemanaActual === semanasMes.length - 1);
+
+        // Dibujar encabezados con fechas
+        const trHead = document.getElementById("encabezado-dias");
+        trHead.innerHTML = `<th>Horario</th>`;
+        diasSemana.forEach(dia => {
+            const fecha = semana.fechas[dia] || "";
+            trHead.innerHTML += `<th>${dia}<span class="fecha-dia">${fecha}</span></th>`;
+        });
+
+        // Dibujar filas
+        const tbody = document.getElementById("grilla-turnos");
+        tbody.innerHTML = "";
+        let separadorPuesto = false;
+
+        semana.horarios.forEach((fila, indexFila) => {
+            if (fila.turno === "tarde" && !separadorPuesto) {
+                const trSep = document.createElement("tr");
+                trSep.className = "separador-turno";
+                trSep.innerHTML = `<td colspan="7">☀️ TURNO SIESTA / TARDE ☀️</td>`;
+                tbody.appendChild(trSep);
+                separadorPuesto = true;
+            }
+
+            const tr = document.createElement("tr");
+            const tdHora = document.createElement("td");
+            tdHora.className = "hora-col";
+            tdHora.textContent = fila.hora;
+            tr.appendChild(tdHora);
+
+            diasSemana.forEach(dia => {
+                const td = document.createElement("td");
+                const estado = fila.dias[dia];
+                const btn = document.createElement("button");
+                btn.className = `ficha ${estado}`;
+
+                if (estado === "libre") {
+                    btn.innerHTML = `<span class="icono">✅</span><span>Libre</span>`;
+                } else if (estado === "ocupado") {
+                    btn.innerHTML = `<span class="icono">📌</span><span>Ocupado</span>`;
+                } else {
+                    btn.innerHTML = `<span>—</span>`;
+                }
+
+                btn.onclick = () => manejarClicFicha(indexFila, dia);
+                td.appendChild(btn);
+                tr.appendChild(td);
+            });
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    function manejarClicFicha(indexFila, dia) {
+        const semana = semanasMes[indiceSemanaActual];
+        const estadoActual = semana.horarios[indexFila].dias[dia];
+
+        if (modoAdmin) {
+            if (estadoActual === "libre") semana.horarios[indexFila].dias[dia] = "ocupado";
+            else if (estadoActual === "ocupado") semana.horarios[indexFila].dias[dia] = "actividad";
+            else semana.horarios[indexFila].dias[dia] = "libre";
+            dibujarGrilla();
+            return;
+        }
+
+        if (estadoActual === "libre") {
+            diaActual = dia;
+            fechaActual = semana.fechas[dia];
+            horaActual = semana.horarios[indexFila].hora;
+            document.getElementById("textoTurnoSeleccionado").textContent = `📅 ${diaActual} ${fechaActual} a las ${horaActual}`;
+            document.getElementById("errorNombre").style.display = "none";
+            document.getElementById("modalReserva").style.display = "flex";
+        }
+    }
+
+    function cerrarModal() {
+        document.getElementById("modalReserva").style.display = "none";
+    }
+
+    function enviarWhatsApp() {
+        const nombre = document.getElementById("nombreAlumno").value.trim();
+        const materia = document.getElementById("nivelMateria").value;
+
+        if (!nombre) {
+            document.getElementById("errorNombre").style.display = "block";
+            return;
+        }
+
+        const mensaje = `¡Hola profe Mimi! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar el turno del *${diaActual} ${fechaActual} a las ${horaActual}* para *${materia}*. ¿Sigue disponible?`;
+        const url = `https://wa.me/${TELEFONO_MIMI}?text=${encodeURIComponent(mensaje)}`;
+        
+        window.open(url, "_blank");
+        cerrarModal();
+    }
+
+    // Control de contraseña y modo edición
+    function abrirLoginAdmin() {
+        if (modoAdmin) {
+            modoAdmin = false;
+            document.getElementById("bannerAdmin").style.display = "none";
+            document.getElementById("contenedorPrincipal").classList.remove("modo-edicion-activo");
+            document.getElementById("btnCandado").textContent = "🔒";
+            return;
+        }
+        document.getElementById("inputClaveAdmin").value = "";
+        document.getElementById("errorClave").style.display = "none";
+        document.getElementById("modalPassword").style.display = "flex";
+        setTimeout(() => document.getElementById("inputClaveAdmin").focus(), 100);
+    }
+
+    function cerrarModalPassword() {
+        document.getElementById("modalPassword").style.display = "none";
+    }
+
+    function verificarClave() {
+        const claveIngresada = document.getElementById("inputClaveAdmin").value;
+        if (claveIngresada === CLAVE_MIMI) {
+            modoAdmin = true;
+            cerrarModalPassword();
+            document.getElementById("bannerAdmin").style.display = "block";
+            document.getElementById("contenedorPrincipal").classList.add("modo-edicion-activo");
+            document.getElementById("btnCandado").textContent = "🔓";
+        } else {
+            document.getElementById("errorClave").style.display = "block";
+        }
+    }
+
+    // Genera el código HTML completo con los cambios marcados por Mimi
+    function copiarCodigoActualizado() {
+        const scriptDatos = document.getElementById("datos-turnero");
+        scriptDatos.textContent = `
+    const TELEFONO_MIMI = "${TELEFONO_MIMI}";
+    const CLAVE_MIMI = "${CLAVE_MIMI}";
+    const MES_ACTUAL = "${MES_ACTUAL}";
+
+    let semanasMes = ${JSON.stringify(semanasMes, null, 8)};
+        `;
+
+        // Restaurar estado cerrado antes de exportar el HTML limpio
+        const banner = document.getElementById("bannerAdmin");
+        const cont = document.getElementById("contenedorPrincipal");
+        const candado = document.getElementById("btnCandado");
+        
+        banner.style.display = "none";
+        cont.classList.remove("modo-edicion-activo");
+        candado.textContent = "🔒";
+
+        const htmlCompleto = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+        // Volver a mostrar el panel de edición a Mimi
+        banner.style.display = "block";
+        cont.classList.add("modo-edicion-activo");
+        candado.textContent = "🔓";
+
+        navigator.clipboard.writeText(htmlCompleto).then(() => {
+            document.getElementById("avisoCopiado").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("avisoCopiado").style.display = "none";
+            }, 5000);
+        });
+    }
+
+    dibujarGrilla();
+</script>
+
+</body>
+</html>
