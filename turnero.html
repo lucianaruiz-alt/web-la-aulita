@@ -703,7 +703,7 @@
             return;
         }
 
-        const mensaje = `¡Hola profe Mimi! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar el turno del *${diaActual} ${fechaActual} a las ${horaActual}* para *${materia}*. ¿Sigue disponible?`;
+        const mensaje = `Holaa! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar el turno del *${diaActual} ${fechaActual} a las ${horaActual}* para *${materia}*. ¿Sigue disponible?`;
         const url = `https://wa.me/${TELEFONO_MIMI}?text=${encodeURIComponent(mensaje)}`;
         
         window.open(url, "_blank");
