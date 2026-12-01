@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Aulita - Clases particulares con la profe Mimi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (títulos redondeados) y Quicksand (textos suaves) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Fredoka', 'sans-serif'],
+                        'body': ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        'crema': '#FFFDF7',
+                        'coral': '#FF6B6B',
+                        'coral-dark': '#EE5253',
+                        'celeste-pastel': '#E8F4F8',
+                        'amarillo-pastel': '#FFF8E1',
+                        'menta-pastel': '#E8F8F5',
+                        'lila-pastel': '#F4ECF7',
+                        'texto-oscuro': '#2D3436',
+                        'texto-suave': '#535C68'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves para las ilustraciones flotantes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        @keyframes float-reverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-3deg); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: float-reverse 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-body text-texto-oscuro bg-crema antialiased selection:bg-coral selection:text-white">
+
+    <!-- Barra de navegación flotante sutil para navegar entre secciones -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-white/85 backdrop-blur-md px-5 py-2.5 rounded-full shadow-sm border border-gray-100 hidden sm:flex items-center gap-6 text-sm font-bold text-texto-suave">
+        <a href="#portada" class="hover:text-coral transition-colors">Inicio ✏️</a>
+        <a href="#sobre-mimi" class="hover:text-coral transition-colors">Sobre Mimi 👩‍🏫</a>
+        <a href="#materias" class="hover:text-coral transition-colors">Materias 📚</a>
+        <a href="#horarios" class="bg-coral text-white px-4 py-1.5 rounded-full hover:bg-coral-dark transition-all shadow-sm">Horarios 📅</a>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 1: LA PORTADA (BIENVENIDA)                                     -->
+    <!-- ===================================================================== -->
+    <section id="portada" class="relative min-h-screen bg-crema flex flex-col items-center justify-center px-6 py-20 overflow-hidden">
+        
+        <!-- Ilustración Esquina Superior Izquierda: Lápiz estilo acuarela / boceto -->
+        <div class="absolute top-8 left-6 md:top-14 md:left-16 w-20 h-20 md:w-28 md:h-28 text-amber-400 opacity-85 animate-float pointer-events-none">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="55" cy="60" r="42" fill="#FFEAA7" opacity="0.6"/>
+                <g transform="rotate(-35 60 60)">
+                    <rect x="48" y="25" width="24" height="65" rx="4" fill="#FF7675" stroke="#2D3436" stroke-width="3"/>
+                    <rect x="48" y="20" width="24" height="12" rx="3" fill="#FAB1A0" stroke="#2D3436" stroke-width="3"/>
+                    <rect x="48" y="30" width="24" height="6" fill="#DFE6E9" stroke="#2D3436" stroke-width="2.5"/>
+                    <path d="M48 90L60 110L72 90H48Z" fill="#FFEAA7" stroke="#2D3436" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M56 103L60 110L64 103H56Z" fill="#2D3436"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Ilustración Esquina Superior Derecha: Estrellitas cálidas -->
+        <div class="absolute top-10 right-6 md:top-16 md:right-20 w-20 h-20 md:w-28 md:h-28 animate-float-reverse pointer-events-none">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="65" cy="55" r="38" fill="#E8F4F8" opacity="0.8"/>
+                <path d="M60 20L68.5 42.5L92 44L74 59.5L79.5 82.5L60 70L40.5 82.5L46 59.5L28 44L51.5 42.5L60 20Z" fill="#FDCB6E" stroke="#2D3436" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M95 20L98 27L105 28L99.5 33L101 40L95 36.5L89 40L90.5 33L85 28L92 27L95 20Z" fill="#FF6B6B" stroke="#2D3436" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <!-- Ilustración Esquina Inferior Izquierda: Libros apilados -->
+        <div class="absolute bottom-8 left-6 md:bottom-14 md:left-20 w-24 h-24 md:w-32 md:h-32 animate-float-reverse pointer-events-none">
+            <svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="65" cy="70" r="45" fill="#E8F8F5" opacity="0.8"/>
+                <rect x="25" y="80" width="80" height="20" rx="6" fill="#74B9FF" stroke="#2D3436" stroke-width="3"/>
+                <line x1="35" y1="86" x2="95" y2="86" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <rect x="32" y="60" width="72" height="20" rx="6" fill="#55EFC4" stroke="#2D3436" stroke-width="3"/>
+                <line x1="42" y1="66" x2="94" y2="66" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <rect x="28" y="40" width="68" height="20" rx="6" fill="#FF7675" stroke="#2D3436" stroke-width="3"/>
+                <line x1="38" y1="46" x2="86" y2="46" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Ilustración Esquina Inferior Derecha: Pizarrón -->
+        <div class="absolute bottom-8 right-6 md:bottom-14 md:right-16 w-24 h-24 md:w-32 md:h-32 animate-float pointer-events-none">
+            <svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="65" cy="65" r="44" fill="#F4ECF7" opacity="0.8"/>
+                <rect x="22" y="30" width="86" height="62" rx="8" fill="#2D6A4F" stroke="#D4A373" stroke-width="6"/>
+                <text x="35" y="55" fill="white" font-family="Fredoka, sans-serif" font-size="14" opacity="0.9">a² + b² = c²</text>
+                <path d="M36 70 Q 55 62, 75 72 T 95 66" stroke="#FFEAA7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <circle cx="88" cy="48" r="4" stroke="white" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <!-- Contenido Central de la Portada -->
+        <div class="relative z-10 max-w-3xl mx-auto text-center px-2">
+            <span class="inline-block bg-amarillo-pastel text-amber-800 font-bold text-xs md:text-sm px-4 py-1.5 rounded-full mb-6 border border-amber-200 shadow-xs">
+                ✨ Apoyo escolar • Nivel Primario, Secundario e Ingreso
+            </span>
+            
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-texto-oscuro tracking-tight leading-tight mb-6">
+                ¡Bienvenidos a <span class="text-coral">La Aulita</span>! ✏️
+            </h1>
+            
+            <p class="text-lg sm:text-xl md:text-2xl text-texto-suave font-semibold max-w-2xl mx-auto leading-relaxed mb-10">
+                Clases particulares con la profe Mimi. Un espacio para entender de verdad, perderle el miedo a las materias y aprender a tu ritmo.
+            </p>
+            
+            <!-- Botón Coral (#FF6B6B) -->
+            <a href="#horarios" class="inline-flex items-center justify-center bg-coral hover:bg-coral-dark text-white font-display font-semibold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-lg shadow-coral/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+                Ver horarios disponibles 👇
+            </a>
+        </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 2: SOBRE MIMI Y CURIOSIDADES                                   -->
+    <!-- ===================================================================== -->
+    <section id="sobre-mimi" class="bg-celeste-pastel py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Diseño en 2 columnas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+                
+                <!-- Columna 1: Foto en marco redondo + Sobre mí -->
+                <div class="bg-white/80 backdrop-blur-xs p-8 rounded-3xl shadow-sm border border-white flex flex-col items-center md:items-start text-center md:text-left">
+                    <div class="relative mb-6 group">
+                        <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full p-2 bg-gradient-to-tr from-coral via-amber-300 to-teal-300 shadow-md">
+                            <img 
+                                src="https://placehold.co/400x400/FFF8E1/2D3436?text=Foto+de+Mimi+%F0%9F%91%A9%E2%80%8D%F0%9F%8F%AB" 
+                                alt="Profe Mimi sonriendo" 
+                                onerror="this.src='https://placehold.co/400x400/FFF8E1/2D3436?text=Profe+Mimi'"
+                                class="w-full h-full object-cover rounded-full border-4 border-white"
+                            >
+                        </div>
+                        <span class="absolute bottom-1 right-1 bg-white text-2xl p-2 rounded-full shadow-md border border-gray-100" title="¡Hola!">👋</span>
+                    </div>
+
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-texto-oscuro mb-4">
+                        ¡Hola! Soy Mimi 👩‍🏫
+                    </h2>
+                    
+                    <p class="text-base sm:text-lg text-texto-suave font-medium leading-relaxed">
+                        Me apasiona enseñar y acompañar a cada estudiante para que descubra que sí puede entender eso que parece imposible. En <strong class="text-texto-oscuro font-bold">La Aulita</strong> nos enfocamos en comprender la lógica detrás de cada tema, organizar el estudio y ganar confianza.
+                    </p>
+                </div>
+
+                <!-- Columna 2: 3 Curiosidades sobre mí -->
+                <div class="flex flex-col justify-center">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-texto-oscuro mb-6 text-center md:text-left">
+                        3 Curiosidades sobre mí ✨
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-sky-100 flex items-start gap-4 hover:shadow-md transition-shadow">
+                            <div class="text-3xl bg-celeste-pastel p-3 rounded-xl shrink-0">💻</div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-texto-oscuro mb-1">De los números al código</h4>
+                                <p class="text-texto-suave text-sm sm:text-base font-medium leading-snug">
+                                    Me encanta tanto resolver una ecuación como programar en Python. ¡Todo tiene su lógica!
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-sky-100 flex items-start gap-4 hover:shadow-md transition-shadow">
+                            <div class="text-3xl bg-amarillo-pastel p-3 rounded-xl shrink-0">☕</div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-texto-oscuro mb-1">Ritual de clase</h4>
+                                <p class="text-texto-suave text-sm sm:text-base font-medium leading-snug">
+                                    No arranco una explicación sin mi mate/café listo al lado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-sky-100 flex items-start gap-4 hover:shadow-md transition-shadow">
+                            <div class="text-3xl bg-menta-pastel p-3 rounded-xl shrink-0">🧩</div>
+                            <div>
+                                <h4 class="font-display font-bold text-lg text-texto-oscuro mb-1">Mi método</h4>
+                                <p class="text-texto-suave text-sm sm:text-base font-medium leading-snug">
+                                    Si no se entiende de una forma, buscamos tres ejemplos distintos hasta que haga "clic".
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 3: ¿QUÉ ESTUDIAMOS EN LA AULITA?                               -->
+    <!-- ===================================================================== -->
+    <section id="materias" class="bg-crema py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-texto-oscuro mb-4">
+                    ¿Qué estudiamos en La Aulita? 📖
+                </h2>
+                <p class="text-texto-suave font-semibold text-base sm:text-lg">
+                    Clases personalizadas adaptadas a tus necesidades, tus tiempos y el programa de tu cole o facu.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Amarillo suave -->
+                <div class="bg-amarillo-pastel border-2 border-amber-200/70 rounded-3xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-xs mb-5">
+                        🎒
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-texto-oscuro mb-4">
+                        Nivel Primario
+                    </h3>
+                    <ul class="space-y-3 text-texto-suave font-semibold text-base flex-grow">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-500 font-bold mt-0.5">•</span>
+                            <span>Matemática</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-500 font-bold mt-0.5">•</span>
+                            <span>Lengua (lectura y comprensión)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-500 font-bold mt-0.5">•</span>
+                            <span>Acompañamiento con tareas y hábitos de estudio.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta 2: Verde menta suave -->
+                <div class="bg-menta-pastel border-2 border-teal-200/70 rounded-3xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-xs mb-5">
+                        📚
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-texto-oscuro mb-4">
+                        Nivel Secundario
+                    </h3>
+                    <ul class="space-y-3 text-texto-suave font-semibold text-base flex-grow">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-teal-600 font-bold mt-0.5">•</span>
+                            <span>Matemática y Física</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-teal-600 font-bold mt-0.5">•</span>
+                            <span>Química, Programación (Python) y otras materias (con el material/trabajos del cole).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-teal-600 font-bold mt-0.5">•</span>
+                            <span>Técnicas de estudio y preparación para exámenes.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta 3: Lila suave -->
+                <div class="bg-lila-pastel border-2 border-purple-200/70 rounded-3xl p-8 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-xs mb-5">
+                        🎓
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-texto-oscuro mb-4">
+                        Ingreso Universitario
+                    </h3>
+                    <ul class="space-y-3 text-texto-suave font-semibold text-base flex-grow">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-purple-500 font-bold mt-0.5">•</span>
+                            <span>Preparación y nivelación para ingresos.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-purple-500 font-bold mt-0.5">•</span>
+                            <span>Refuerzo de bases matemáticas y resolución de guías prácticas.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- PÁGINA 4: EL TURNERO TIPO "BINGO" INTEGRADO                           -->
+    <!-- ===================================================================== -->
+    <section id="horarios" class="bg-amarillo-pastel/60 py-24 px-4 sm:px-6 border-t border-amber-100">
+        <div class="max-w-5xl mx-auto text-center">
+            
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-texto-oscuro mb-3">
+                📅 Grilla de Horarios Disponibles
+            </h2>
+            
+            <p class="text-texto-suave font-semibold text-base sm:text-lg mb-10">
+                Hacé clic en un horario libre (verde) para reservar tu lugar por WhatsApp
+            </p>
+
+            <!-- Turnero de GitHub incrustado en vivo -->
+            <div class="w-full bg-white rounded-3xl shadow-lg border-2 border-amber-200/80 overflow-hidden">
+                <iframe 
+                    src="https://lucianaruiz-alt.github.io/la-aulita/" 
+                    title="Turnero La Aulita - Profe Mimi"
+                    class="w-full h-[680px] sm:h-[620px] border-0"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Enlace alternativo por si alguien lo quiere abrir en pantalla completa -->
+            <p class="mt-4 text-sm text-texto-suave font-semibold">
+                ¿Preferís verlo en pantalla completa? 
+                <a href="https://lucianaruiz-alt.github.io/la-aulita/" target="_blank" rel="noopener noreferrer" class="text-coral hover:text-coral-dark underline">
+                    Abrí el turnero en una pestaña nueva ↗
+                </a>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Pie de página sencillo -->
+    <footer class="bg-crema py-8 text-center text-sm text-texto-suave font-semibold border-t border-gray-100">
+        <p>Hecho con cariño para <span class="text-coral font-bold">La Aulita</span> • Profe Mimi ✏️</p>
+    </footer>
+
+</body>
+</html>
