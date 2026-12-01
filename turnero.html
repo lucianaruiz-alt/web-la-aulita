@@ -397,6 +397,27 @@
             transition: opacity 0.2s;
         }
         .btn-admin:hover { opacity: 1; }
+        .btn-volver {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #FFF8E7;
+            border: 1.5px solid var(--amarillo);
+            color: var(--texto);
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.15s, background-color 0.2s;
+        }
+        .btn-volver:hover {
+            background-color: var(--amarillo);
+            transform: translateY(-1px);
+        }
 
         .banner-admin {
             display: none;
@@ -432,6 +453,7 @@
 
 <div class="contenedor" id="contenedorPrincipal">
     <button class="btn-admin" id="btnCandado" onclick="abrirLoginAdmin()" title="Modo Profe Mimi">🔒</button>
+    <a href="index.html" class="btn-volver" id="btnVolver">← Volver a La Aulita</a>
 
     <header>
         <h1>🎯 Turnero de La Aulita</h1>
@@ -830,7 +852,10 @@
             }, 5000);
         });
     }
-
+    // Si el turnero está incrustado dentro de index.html, ocultamos el botón volver
+    if (window.self !== window.top) {
+        document.getElementById("btnVolver").style.display = "none";
+    }
     dibujarGrilla();
 </script>
 
