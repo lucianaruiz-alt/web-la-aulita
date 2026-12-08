@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="es"><head>
+<html lang="es">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turnero Mensual - La Aulita</title>
+    <title>Turnero Semanal - La Aulita</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-crema: #FFFDF7;
@@ -48,7 +49,7 @@
 
         header {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         h1 {
@@ -61,69 +62,6 @@
         .subtitulo {
             font-size: 0.92rem;
             color: #555;
-        }
-
-        /* Navegador de Semanas del Mes */
-        .selector-mes-semana {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            background: #FFF8E7;
-            padding: 14px;
-            border-radius: 18px;
-            border: 2px solid #FDE68A;
-        }
-
-        .titulo-mes {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.15rem;
-            color: var(--azul);
-            letter-spacing: 0.5px;
-        }
-
-        .controles-semana {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-nav-semana {
-            background: var(--azul);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: opacity 0.2s, transform 0.1s;
-        }
-
-        .btn-nav-semana:hover:not(:disabled) {
-            opacity: 0.9;
-            transform: translateY(-1px);
-        }
-
-        .btn-nav-semana:disabled {
-            background: #CBD5E1;
-            cursor: not-allowed;
-        }
-
-        .etiqueta-semana {
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--texto);
-            background: white;
-            padding: 7px 16px;
-            border-radius: 12px;
-            border: 1.5px solid #FDE68A;
-            min-width: 220px;
-            text-align: center;
         }
 
         /* Leyenda de colores */
@@ -177,18 +115,8 @@
             color: white;
             font-family: 'Fredoka', sans-serif;
             font-weight: 600;
-            padding: 10px 6px;
-            font-size: 0.95rem;
-            line-height: 1.2;
-        }
-
-        th span.fecha-dia {
-            display: block;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 400;
-            opacity: 0.9;
-            margin-top: 2px;
+            padding: 12px 6px;
+            font-size: 0.98rem;
         }
 
         th:first-child {
@@ -209,7 +137,7 @@
             font-size: 0.85rem;
         }
 
-        /* Fichas del Bingo */
+        /* Fichas del Turnero */
         .ficha {
             width: 100%;
             padding: 7px 6px;
@@ -452,31 +380,21 @@
 <body>
 
 <div class="contenedor" id="contenedorPrincipal">
-    <button class="btn-admin" id="btnCandado" onclick="abrirLoginAdmin()" title="Modo Profe Mimi">🔒</button>
-    <a href="index.html" class="btn-volver" id="btnVolver" style="display: none;">← Volver a La Aulita</a>
+    <button class="btn-admin" id="btnCandado" onclick="abrirLoginAdmin()" title="Modo Profe Gime">🔒</button>
+    <a href="index.html" class="btn-volver" id="btnVolver">← Volver a La Aulita</a>
 
     <header>
-        <h1>🎯 Turnero de La Aulita</h1>
-        <p class="subtitulo">Elegí la semana y tocá un casillero <strong>Libre</strong> para pedir tu clase</p>
+        <h1>🎯 Horarios de La Aulita</h1>
+        <p class="subtitulo">Tocá un casillero <strong>Libre</strong> para consultar disponibilidad y pedir tu clase</p>
     </header>
 
-    <!-- Selector de Semanas del Mes -->
-    <div class="selector-mes-semana">
-        <div class="titulo-mes" id="tituloMes">📆 Diciembre 2026</div>
-        <div class="controles-semana">
-            <button class="btn-nav-semana" id="btnAnterior" onclick="cambiarSemana(-1)" disabled="">◀ Anterior</button>
-            <div class="etiqueta-semana" id="etiquetaSemana">Semana 1 (30 Nov al 5 Dic)</div>
-            <button class="btn-nav-semana" id="btnSiguiente" onclick="cambiarSemana(1)">Siguiente ▶</button>
-        </div>
-    </div>
-
-    <!-- Panel de edición para Mimi -->
-    <div id="bannerAdmin" class="banner-admin" style="display: none;">
-        👩‍🏫 <strong>Modo Profe Mimi Activado:</strong> Hacé clic en los casilleros de cualquier semana para cambiarlos entre <em>Libre</em>, <em>Ocupado</em> y <em>No disponible</em>.<br>
+    <!-- Panel de edición para Gime -->
+    <div id="bannerAdmin" class="banner-admin">
+        👩‍🏫 <strong>Modo Profe Activado:</strong> Hacé clic en los casilleros para cambiarlos entre <em>Libre</em>, <em>Reservado</em> y <em>No disponible</em>.<br>
         Cuando termines, tocá el botón de abajo y pegalo en tu <code>turnero.html</code> de GitHub:
         <br>
         <button class="btn-copiar-codigo" onclick="copiarCodigoActualizado()">📋 Copiar código actualizado para GitHub</button>
-        <div id="avisoCopiado" style="display: none; color: rgb(4, 120, 87); font-weight: 600; margin-top: 6px;">✅ ¡Copiado! Ahora entrá a GitHub, editá turnero.html, pegá y guardá.</div>
+        <div id="avisoCopiado" style="display:none; color:#047857; font-weight:600; margin-top:6px;">✅ ¡Copiado! Ahora entrá a GitHub, editá turnero.html, pegá y guardá.</div>
     </div>
 
     <div class="leyenda">
@@ -488,9 +406,9 @@
     <div class="tabla-scroll">
         <table>
             <thead>
-                <tr id="encabezado-dias"><th>Horario</th><th>Lunes<span class="fecha-dia">30/11</span></th><th>Martes<span class="fecha-dia">1/12</span></th><th>Miércoles<span class="fecha-dia">2/12</span></th><th>Jueves<span class="fecha-dia">3/12</span></th><th>Viernes<span class="fecha-dia">4/12</span></th><th>Sábado<span class="fecha-dia">5/12</span></th></tr>
+                <tr id="encabezado-dias"></tr>
             </thead>
-            <tbody id="grilla-turnos"><tr><td class="hora-col">09:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha ocupado"><span class="icono">📌</span><span>Ocupado</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td></tr><tr><td class="hora-col">09:30 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha ocupado"><span class="icono">📌</span><span>Ocupado</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td></tr><tr><td class="hora-col">10:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha ocupado"><span class="icono">📌</span><span>Ocupado</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td></tr><tr><td class="hora-col">10:30 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha ocupado"><span class="icono">📌</span><span>Ocupado</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td></tr><tr><td class="hora-col">11:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha ocupado"><span class="icono">📌</span><span>Ocupado</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td></tr><tr class="separador-turno"><td colspan="7">☀️ TURNO TARDE ☀️</td></tr><tr><td class="hora-col">15:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">15:30 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">16:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">16:30 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">17:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">17:30 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">18:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">18:30 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">19:00 hs</td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">19:30 hs</td><td><button class="ficha actividad"><span>—</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr><tr><td class="hora-col">20:00 hs</td><td><button class="ficha actividad"><span>—</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha libre"><span class="icono">✅</span><span>Libre</span></button></td><td><button class="ficha actividad"><span>—</span></button></td></tr></tbody>
+            <tbody id="grilla-turnos"></tbody>
         </table>
     </div>
 </div>
@@ -528,14 +446,14 @@
     </div>
 </div>
 
-<!-- Ventana emergente de contraseña para Mimi -->
-<div class="modal-fondo" id="modalPassword" style="display: none;">
+<!-- Ventana emergente de contraseña -->
+<div class="modal-fondo" id="modalPassword">
     <div class="modal-caja" style="border-color: var(--coral); max-width: 340px;">
-        <h2 style="color: var(--coral);">Acceso Profe Mimi 🔑</h2>
-        <p style="font-size: 0.85rem; color: #555; margin-bottom: 12px;">Ingresá tu clave para editar los turnos del mes:</p>
+        <h2 style="color: var(--coral);">Acceso Profe 🔑</h2>
+        <p style="font-size: 0.85rem; color: #555; margin-bottom: 12px;">Ingresá tu clave para editar los horarios:</p>
         <div class="campo">
             <input type="password" id="inputClaveAdmin" placeholder="Contraseña..." onkeydown="if(event.key==='Enter') verificarClave()">
-            <div class="error-msg" id="errorClave" style="display: none;">Contraseña incorrecta ❌</div>
+            <div class="error-msg" id="errorClave">Contraseña incorrecta ❌</div>
         </div>
         <div class="botones-modal">
             <button class="btn-cancelar" onclick="cerrarModalPassword()">Cerrar</button>
@@ -547,1074 +465,112 @@
 <script id="datos-turnero">
     const TELEFONO_MIMI = "5493547661629";
     const CLAVE_MIMI = "mimi123";
-    const MES_ACTUAL = "Diciembre 2026";
-    const SEMANA_INICIAL = 0;
 
-    let semanasMes = [
+    let horariosSemana = [
+        // TURNO MAÑANA (09:00 a 11:00)
         {
-                "titulo": "Semana 1 (30 Nov al 5 Dic)",
-                "fechas": {
-                        "Lunes": "30/11",
-                        "Martes": "1/12",
-                        "Miércoles": "2/12",
-                        "Jueves": "3/12",
-                        "Viernes": "4/12",
-                        "Sábado": "5/12"
-                },
-                "horarios": [
-                        {
-                                "hora": "09:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "ocupado",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "09:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "ocupado",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "ocupado",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "ocupado",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "11:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "ocupado",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "15:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "15:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "20:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        }
-                ]
+            hora: "09:00 hs",
+            turno: "manana",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "ocupado", Sábado: "libre" }
         },
         {
-                "titulo": "Semana 2 (7 al 12 Dic)",
-                "fechas": {
-                        "Lunes": "7/12",
-                        "Martes": "8/12",
-                        "Miércoles": "9/12",
-                        "Jueves": "10/12",
-                        "Viernes": "11/12",
-                        "Sábado": "12/12"
-                },
-                "horarios": [
-                        {
-                                "hora": "09:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "09:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "11:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "15:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "15:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "20:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        }
-                ]
+            hora: "09:30 hs",
+            turno: "manana",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "ocupado", Sábado: "libre" }
         },
         {
-                "titulo": "Semana 3 (14 al 19 Dic)",
-                "fechas": {
-                        "Lunes": "14/12",
-                        "Martes": "15/12",
-                        "Miércoles": "16/12",
-                        "Jueves": "17/12",
-                        "Viernes": "18/12",
-                        "Sábado": "19/12"
-                },
-                "horarios": [
-                        {
-                                "hora": "09:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "09:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "11:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "15:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "15:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "20:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        }
-                ]
+            hora: "10:00 hs",
+            turno: "manana",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "ocupado", Sábado: "libre" }
         },
         {
-                "titulo": "Semana 4 (21 al 26 Dic)",
-                "fechas": {
-                        "Lunes": "21/12",
-                        "Martes": "22/12",
-                        "Miércoles": "23/12",
-                        "Jueves": "24/12",
-                        "Viernes": "25/12",
-                        "Sábado": "26/12"
-                },
-                "horarios": [
-                        {
-                                "hora": "09:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "09:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "11:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "15:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "15:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "20:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        }
-                ]
+            hora: "10:30 hs",
+            turno: "manana",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "ocupado", Sábado: "libre" }
         },
         {
-                "titulo": "Semana 5 (28 Dic al 2 Ene)",
-                "fechas": {
-                        "Lunes": "28/12",
-                        "Martes": "29/12",
-                        "Miércoles": "30/12",
-                        "Jueves": "31/12",
-                        "Viernes": "1/1",
-                        "Sábado": "2/1"
-                },
-                "horarios": [
-                        {
-                                "hora": "09:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "09:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "10:30 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "11:00 hs",
-                                "turno": "manana",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "libre"
-                                }
-                        },
-                        {
-                                "hora": "15:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "15:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "16:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "17:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "18:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "libre",
-                                        "Martes": "libre",
-                                        "Miércoles": "libre",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "19:30 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        },
-                        {
-                                "hora": "20:00 hs",
-                                "turno": "tarde",
-                                "dias": {
-                                        "Lunes": "actividad",
-                                        "Martes": "libre",
-                                        "Miércoles": "actividad",
-                                        "Jueves": "libre",
-                                        "Viernes": "libre",
-                                        "Sábado": "actividad"
-                                }
-                        }
-                ]
+            hora: "11:00 hs",
+            turno: "manana",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "ocupado", Sábado: "libre" }
+        },
+
+        // TURNO TARDE (15:00 a 20:00)
+        {
+            hora: "15:00 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "15:30 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "16:00 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "16:30 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "17:00 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "17:30 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "18:00 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "18:30 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "19:00 hs",
+            turno: "tarde",
+            dias: { Lunes: "libre", Martes: "libre", Miércoles: "libre", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "19:30 hs",
+            turno: "tarde",
+            dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
+        },
+        {
+            hora: "20:00 hs",
+            turno: "tarde",
+            dias: { Lunes: "actividad", Martes: "libre", Miércoles: "actividad", Jueves: "libre", Viernes: "libre", Sábado: "actividad" }
         }
-];
-        </script>
+    ];
+</script>
 
 <script>
     const diasSemana = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-    let indiceSemanaActual = SEMANA_INICIAL;
     let diaActual = "";
-    let fechaActual = "";
     let horaActual = "";
     let modoAdmin = false;
 
-    document.getElementById("tituloMes").textContent = "📆 " + MES_ACTUAL;
-
-    function cambiarSemana(direccion) {
-        const nuevoIndice = indiceSemanaActual + direccion;
-        if (nuevoIndice >= 0 && nuevoIndice < semanasMes.length) {
-            indiceSemanaActual = nuevoIndice;
-            dibujarGrilla();
-        }
-    }
-
     function dibujarGrilla() {
-        const semana = semanasMes[indiceSemanaActual];
-        document.getElementById("etiquetaSemana").textContent = semana.titulo;
-        document.getElementById("btnAnterior").disabled = (indiceSemanaActual === 0);
-        document.getElementById("btnSiguiente").disabled = (indiceSemanaActual === semanasMes.length - 1);
-
         const trHead = document.getElementById("encabezado-dias");
         trHead.innerHTML = `<th>Horario</th>`;
         diasSemana.forEach(dia => {
-            const fecha = semana.fechas[dia] || "";
-            trHead.innerHTML += `<th>${dia}<span class="fecha-dia">${fecha}</span></th>`;
+            trHead.innerHTML += `<th>${dia}</th>`;
         });
 
         const tbody = document.getElementById("grilla-turnos");
         tbody.innerHTML = "";
         let separadorPuesto = false;
 
-        semana.horarios.forEach((fila, indexFila) => {
+        horariosSemana.forEach((fila, indexFila) => {
             if (fila.turno === "tarde" && !separadorPuesto) {
                 const trSep = document.createElement("tr");
                 trSep.className = "separador-turno";
@@ -1638,7 +594,7 @@
                 if (estado === "libre") {
                     btn.innerHTML = `<span class="icono">✅</span><span>Libre</span>`;
                 } else if (estado === "ocupado") {
-                    btn.innerHTML = `<span class="icono">📌</span><span>Ocupado</span>`;
+                    btn.innerHTML = `<span class="icono">📌</span><span>Reservado</span>`;
                 } else {
                     btn.innerHTML = `<span>—</span>`;
                 }
@@ -1653,22 +609,20 @@
     }
 
     function manejarClicFicha(indexFila, dia) {
-        const semana = semanasMes[indiceSemanaActual];
-        const estadoActual = semana.horarios[indexFila].dias[dia];
+        const estadoActual = horariosSemana[indexFila].dias[dia];
 
         if (modoAdmin) {
-            if (estadoActual === "libre") semana.horarios[indexFila].dias[dia] = "ocupado";
-            else if (estadoActual === "ocupado") semana.horarios[indexFila].dias[dia] = "actividad";
-            else semana.horarios[indexFila].dias[dia] = "libre";
+            if (estadoActual === "libre") horariosSemana[indexFila].dias[dia] = "ocupado";
+            else if (estadoActual === "ocupado") horariosSemana[indexFila].dias[dia] = "actividad";
+            else horariosSemana[indexFila].dias[dia] = "libre";
             dibujarGrilla();
             return;
         }
 
         if (estadoActual === "libre") {
             diaActual = dia;
-            fechaActual = semana.fechas[dia];
-            horaActual = semana.horarios[indexFila].hora;
-            document.getElementById("textoTurnoSeleccionado").textContent = `📅 ${diaActual} ${fechaActual} a las ${horaActual}`;
+            horaActual = horariosSemana[indexFila].hora;
+            document.getElementById("textoTurnoSeleccionado").textContent = `📅 ${diaActual} a las ${horaActual}`;
             document.getElementById("errorNombre").style.display = "none";
             document.getElementById("modalReserva").style.display = "flex";
         }
@@ -1687,7 +641,7 @@
             return;
         }
 
-        const mensaje = `¡Holaaa! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar el turno del *${diaActual} ${fechaActual} a las ${horaActual}* para *${materia}*. ¿Sigue disponible?`;
+        const mensaje = `¡Holaaa! 👋 Soy *${nombre}*. Vi el turnero de *La Aulita* y me gustaría reservar un turno los *${diaActual}* a las *${horaActual}* para *${materia}*. ¿Sigue disponible?`;
         const url = `https://wa.me/${TELEFONO_MIMI}?text=${encodeURIComponent(mensaje)}`;
         
         window.open(url, "_blank");
@@ -1730,10 +684,8 @@
         scriptDatos.textContent = `
     const TELEFONO_MIMI = "${TELEFONO_MIMI}";
     const CLAVE_MIMI = "${CLAVE_MIMI}";
-    const MES_ACTUAL = "${MES_ACTUAL}";
-    const SEMANA_INICIAL = ${indiceSemanaActual};
 
-    let semanasMes = ${JSON.stringify(semanasMes, null, 8)};
+    let horariosSemana = ${JSON.stringify(horariosSemana, null, 8)};
         `;
 
         const banner = document.getElementById("bannerAdmin");
@@ -1766,6 +718,5 @@
     dibujarGrilla();
 </script>
 
-
-
-</body></html>
+</body>
+</html>
