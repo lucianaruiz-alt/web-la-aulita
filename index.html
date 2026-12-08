@@ -654,37 +654,7 @@ print(f"Analizando a {alumno}... Chances de aprobar: {chances}%")</textarea>
                     </div>
                 </div>
 
-            <!-- Acertijo Express -->
-            <div class="bg-texto-oscuro text-white rounded-3xl p-7 sm:p-9 shadow-lg border-4 border-amber-300 relative overflow-hidden">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <span class="bg-coral text-white font-mono text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                        Acertijo Express ⚗️
-                    </span>
-                    <span id="categoriaReto" class="font-mono text-xs text-amber-300 font-bold">
-                        #FísicaDivertida 🌕
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-                    <div class="md:col-span-2">
-                        <p id="preguntaReto" class="font-mono text-base sm:text-lg text-amber-100 leading-relaxed">
-                            Si tirás una pluma y un martillo al mismo tiempo en la Luna (donde no hay aire), ¿cuál llega primero al suelo? 🔨🪶
-                        </p>
-                        <div id="cajaRespuesta" class="hidden mt-4 bg-emerald-500/20 border border-emerald-400/50 rounded-2xl p-4 text-emerald-200 font-medium text-sm sm:text-base">
-                            <strong class="text-emerald-300">💡 Respuesta:</strong> <span id="textoRespuesta">¡Llegan exactamente al mismo tiempo! Sin resistencia del aire, la gravedad acelera todos los objetos por igual sin importar su masa (lo comprobó el Apolo 15 en 1971).</span>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap md:flex-col gap-3 justify-end">
-                        <button onclick="mostrarRespuestaReto()" id="btnVerRespuesta" class="bg-emerald-400 hover:bg-emerald-300 text-texto-oscuro font-display font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer text-center">
-                            👀 Ver respuesta
-                        </button>
-                        <button onclick="siguienteReto()" class="bg-amber-300 hover:bg-amber-200 text-texto-oscuro font-display font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer text-center">
-                            🎲 Otro acertijo
-                        </button>
-                    </div>
-                </div>
-            </div>
+            
 
         </div>
     </section>
@@ -999,49 +969,7 @@ print(f"Analizando a {alumno}... Chances de aprobar: {chances}%")`;
             ejecutarPythonSimulado();
         }
 
-        // 4. Acertijos rápidos de Física, Matemática y Python
-        const retosAulita = [
-            {
-                categoria: "#FísicaDivertida 🌕",
-                pregunta: "Si tirás una pluma y un martillo al mismo tiempo en la Luna (donde no hay aire), ¿cuál llega primero al suelo? 🔨🪶",
-                respuesta: "¡Llegan exactamente al mismo tiempo! Sin resistencia del aire, la gravedad acelera todos los objetos por igual sin importar su masa (lo comprobó el Apolo 15 en 1971)."
-            },
-            {
-                categoria: "#PythonEnVivo 🐍",
-                pregunta: "¿Qué imprime este código en Python?\n\nx = [10, 20, 30]\nprint(x[-1] + len(x))",
-                respuesta: "Imprime 33. En Python, x[-1] agarra el último elemento de la lista (30) y len(x) cuenta cuántos elementos tiene (3). ¡30 + 3 = 33!"
-            },
-            {
-                categoria: "#AcertijoMatemático 🧮",
-                pregunta: "Un ladrillo pesa 1 kilo más medio ladrillo. ¿Cuánto pesa un ladrillo y medio? 🧱",
-                respuesta: "¡Pesa 3 kilos! Si 1 ladrillo = 1 kg + ½ ladrillo, entonces medio ladrillo pesa 1 kg, un ladrillo entero pesa 2 kg, y uno y medio pesa 3 kg."
-            },
-            {
-                categoria: "#FísicaCotidiana ⚡",
-                pregunta: "Si vas en colectivo a 60 km/h y saltás hacia arriba en el pasillo, ¿caés más atrás o en el mismo lugar? 🚌",
-                respuesta: "¡Caés en el mismo lugar! Por inercia (Primera Ley de Newton), vos también te venís moviendo hacia adelante a 60 km/h junto con el colectivo."
-            },
-            {
-                categoria: "#LógicaPython 💻",
-                pregunta: "¿Cuántas veces se ejecuta este bucle?\n\nfor i in range(2, 10, 3):\n    print(i)",
-                respuesta: "Se ejecuta 3 veces (imprime 2, 5 y 8). Arranca en 2, va saltando de a 3 y frena antes de llegar al 10."
-            }
-        ];
-
-        let indiceReto = 0;
-
-        function mostrarRespuestaReto() {
-            document.getElementById("cajaRespuesta").classList.remove("hidden");
-        }
-
-        function siguienteReto() {
-            indiceReto = (indiceReto + 1) % retosAulita.length;
-            const reto = retosAulita[indiceReto];
-            document.getElementById("categoriaReto").textContent = reto.categoria;
-            document.getElementById("preguntaReto").innerText = reto.pregunta;
-            document.getElementById("textoRespuesta").textContent = reto.respuesta;
-            document.getElementById("cajaRespuesta").classList.add("hidden");
-        }
+        
     </script>
 
 </body>
