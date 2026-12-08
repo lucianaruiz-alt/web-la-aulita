@@ -809,34 +809,43 @@ print(f"¡Hola {nombre}! Tu promedio es {promedio}")</textarea>
     <!-- ===================================================================== -->
     <!-- SECCIÓN 7: EL TURNERO TIPO "BINGO" INTEGRADO                          -->
     <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 7: TURNERO AUTOMÁTICO CON GOOGLE CALENDAR                     -->
+    <!-- ===================================================================== -->
     <section id="horarios" class="bg-amarillo-pastel/60 py-24 px-4 sm:px-6 border-t border-amber-100">
         <div class="max-w-5xl mx-auto text-center">
             
             <h2 class="font-display text-3xl sm:text-5xl font-bold text-texto-oscuro mb-3">
-                📅 Grilla de Horarios Disponibles
+                📅 Reservá tu Turno Online
             </h2>
             
             <p class="text-texto-suave font-semibold text-base sm:text-lg mb-10">
-                Hacé clic en un horario libre (verde) para reservar tu lugar por WhatsApp
+                Elegí el día y horario disponible que mejor te quede y confirmá tu lugar al instante
             </p>
 
-            <!-- Turnero de GitHub incrustado en vivo -->
-            <div class="w-full bg-white rounded-3xl shadow-lg border-2 border-amber-200/80 overflow-hidden">
+            <!-- Calendario interactivo de Google incrustado -->
+            <div class="w-full bg-white rounded-3xl shadow-lg border-2 border-amber-300 overflow-hidden p-2 sm:p-4">
+                <!-- Google Calendar Appointment Scheduling begin -->
                 <iframe 
-                    src="turnero.html"
-                    title="Turnero La Aulita"
-                    class="w-full h-[680px] sm:h-[620px] border-0"
-                    loading="lazy">
+                    src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1w0HlZaYrfbPG3YnLuFefzfuQp1uwMgPXVXqEIwZLK3uCQp72wrIfC46vrXFJBGN--UkaaFa7H?gv=true" 
+                    style="border: 0" 
+                    width="100%" 
+                    height="620" 
+                    frameborder="0"
+                    title="Agenda de citas La Aulita">
                 </iframe>
+                <!-- end Google Calendar Appointment Scheduling -->
             </div>
 
-            <!-- Enlace alternativo por si alguien lo quiere abrir en pantalla completa -->
-            <p class="mt-4 text-sm text-texto-suave font-semibold">
-                ¿Preferís verlo en pantalla completa? 
-                <a href="turnero.html" target="_blank" rel="noopener noreferrer" class="text-coral hover:text-coral-dark underline">
-                    Abrí el turnero en una pestaña nueva ↗
+            <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-texto-suave font-semibold">
+                <a href="https://calendar.app.google/ffTSTBnaeKjMaY477" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-sky-900 underline">
+                    Abrir calendario en pantalla completa ↗
                 </a>
-            </p>
+                <span class="hidden sm:inline text-gray-300">•</span>
+                <a href="https://wa.me/5493547661629?text=%C2%A1Hola%20Gime!%20%F0%9F%91%8B%20Mir%C3%A9%20el%20calendario%20de%20La%20Aulita%20y%20quer%C3%ADa%20consultarte%20por%20un%20horario." target="_blank" rel="noopener noreferrer" class="text-coral hover:text-coral-dark underline">
+                    ¿No encontrás horario o venís en grupo? Escribime por WhatsApp 💬
+                </a>
+            </div>
 
         </div>
     </section>
