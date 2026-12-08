@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Aulita </title>
+    <title>La Aulita - Clases particulares con Gime</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -114,6 +114,19 @@
         details[open] summary span.flecha-faq {
             transform: rotate(180deg);
         }
+
+        /* Ruleta de bloqueos */
+        .ruleta-disco {
+            transition: transform 4s cubic-bezier(0.15, 0.85, 0.25, 1);
+            background: conic-gradient(
+                #FF6B6B 0deg 60deg,
+                #FFD166 60deg 120deg,
+                #06D6A0 120deg 180deg,
+                #118AB2 180deg 240deg,
+                #A78BFA 240deg 300deg,
+                #F472B6 300deg 360deg
+            );
+        }
     </style>
 </head>
 <body class="font-body text-texto-oscuro bg-crema antialiased selection:bg-coral selection:text-white overflow-x-hidden">
@@ -123,7 +136,7 @@
         <a href="#portada" class="hover:text-coral transition-colors">Inicio ✏️</a>
         <a href="#sobre-mimi" class="hover:text-coral transition-colors">Sobre Gime 👩‍🏫</a>
         <a href="#materias" class="hover:text-coral transition-colors">Materias 📚</a>
-        <a href="#como-funciona" class="hover:text-coral transition-colors">Modalidad 📍</a>
+        <a href="#zona-interactiva" class="hover:text-coral transition-colors">Laboratorio 🎡</a>
         <a href="#faq" class="hover:text-coral transition-colors">Dudas ❓</a>
         <a href="#horarios" class="bg-coral text-white px-4 py-1.5 rounded-full hover:bg-coral-dark transition-all shadow-sm hover:scale-105">Horarios 📅</a>
     </nav>
@@ -266,7 +279,7 @@
                             >
                         </div>
                         <span class="absolute bottom-1 right-1 bg-white text-2xl p-2 rounded-full shadow-md border border-gray-100 animate-wiggle" title="¡Hola!">👋</span>
-        
+                        <span class="absolute -top-2 -left-2 bg-amber-300 text-texto-oscuro font-mono text-xs font-bold px-2.5 py-1 rounded-full shadow-sm -rotate-12">⚛️ Física + Mate</span>
                     </div>
 
                     <h2 class="font-display text-3xl sm:text-4xl font-bold text-texto-oscuro mb-4">
@@ -454,7 +467,7 @@
                     <div class="text-4xl mb-3">🏡</div>
                     <h3 class="font-display text-xl font-bold text-texto-oscuro mb-2">Clases Presenciales</h3>
                     <p class="text-texto-suave text-sm sm:text-base font-medium leading-relaxed">
-                        En zona <span class="font-bold text-teal-800">Anisacate </span> (te paso la ubicación exacta por WhatsApp una vez que coordinamos el turno). Un espacio para estudiar.
+                        En zona <span class="font-bold text-teal-800">Anisacate / Alta Gracia</span> (te paso la ubicación exacta por WhatsApp una vez que coordinamos el turno). Un espacio tranquilo, con pizarrón y todo listo para estudiar.
                     </p>
                 </div>
 
@@ -524,45 +537,161 @@
 
 
     <!-- ===================================================================== -->
-    <!-- SECCIÓN 5: MINI-RETO INTERACTIVO (FÍSICA, MATE Y PYTHON)              -->
+    <!-- SECCIÓN 5: LABORATORIO INTERACTIVO (RULETA + CONSOLA PYTHON + RETOS)  -->
     <!-- ===================================================================== -->
-    <section id="desafio" class="bg-crema py-20 px-6">
-        <div class="max-w-3xl mx-auto">
-            <div class="bg-texto-oscuro text-white rounded-3xl p-8 sm:p-10 shadow-xl border-4 border-amber-300 relative overflow-hidden">
-                
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <span class="bg-coral text-white font-mono text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                        Laboratorio de La Aulita ⚗️
-                    </span>
-                    <span id="categoriaReto" class="font-mono text-xs text-amber-300 font-bold">
-                        #FísicaDivertida
-                    </span>
-                </div>
+    <section id="zona-interactiva" class="bg-crema py-24 px-6">
+        <div class="max-w-6xl mx-auto">
 
-                <h3 class="font-display text-2xl sm:text-3xl font-bold mb-4">
-                    🎲 Desafío rápido antes de estudiar
-                </h3>
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-celeste-pastel text-sky-800 font-mono text-xs font-bold px-3.5 py-1 rounded-full mb-3 border border-sky-200">
+                    ⚗️ Zona Interactiva de La Aulita
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-texto-oscuro mb-3">
+                    ¡Probá, girá y programá! 🎡🐍
+                </h2>
+                <p class="text-texto-suave font-semibold text-base sm:text-lg">
+                    Un adelanto de cómo destrabamos problemas y experimentamos en cada clase.
+                </p>
+            </div>
 
-                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-5 mb-5 border border-white/15">
-                    <p id="preguntaReto" class="font-mono text-base sm:text-lg text-amber-100 leading-relaxed">
-                        Si tirás una pluma y un martillo al mismo tiempo en la Luna (donde no hay aire), ¿cuál llega primero al suelo? 🌕🔨🪶
-                    </p>
-                </div>
+            <!-- Grid de 2 columnas: Ruleta de Bloqueos + Mini-Consola Python -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
 
-                <div id="cajaRespuesta" class="hidden bg-emerald-500/20 border border-emerald-400/50 rounded-2xl p-4 mb-5 text-emerald-200 font-medium text-sm sm:text-base">
-                    <strong class="text-emerald-300">💡 Respuesta:</strong> <span id="textoRespuesta">¡Llegan exactamente al mismo tiempo! Sin resistencia del aire, la gravedad acelera todos los objetos por igual sin importar su masa (lo comprobó el Apolo 15 en 1971).</span>
-                </div>
+                <!-- HERRAMIENTA 1: RULETA DE BLOQUEOS DE ESTUDIO -->
+                <div class="bg-amarillo-pastel/75 border-2 border-amber-300/80 rounded-3xl p-7 sm:p-8 shadow-sm flex flex-col items-center text-center justify-between">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-texto-oscuro mb-2">
+                            🎡 Ruleta de Bloqueos de Estudio
+                        </h3>
+                        <p class="text-texto-suave text-sm sm:text-base font-medium mb-6">
+                            ¿Cuál de estas frases te representa hoy? Girá la ruleta y mirá cómo lo destrabamos juntos:
+                        </p>
+                    </div>
 
-                <div class="flex flex-wrap gap-3">
-                    <button onclick="mostrarRespuestaReto()" id="btnVerRespuesta" class="bg-emerald-400 hover:bg-emerald-300 text-texto-oscuro font-display font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer">
-                        👀 Ver respuesta
+                    <!-- Contenedor visual de la ruleta -->
+                    <div class="relative w-56 h-56 sm:w-64 sm:h-64 my-2 flex items-center justify-center">
+                        <!-- Flechita indicadora arriba -->
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-texto-oscuro drop-shadow-md"></div>
+
+                        <!-- Disco giratorio -->
+                        <div id="ruletaDisco" class="ruleta-disco w-full h-full rounded-full border-8 border-white shadow-xl relative overflow-hidden">
+                            <!-- Íconos distribuidos en los 6 gajos -->
+                            <span class="absolute top-5 left-1/2 -translate-x-6 text-xl font-bold">😵‍💫</span>
+                            <span class="absolute top-12 right-6 text-xl font-bold">➕➖</span>
+                            <span class="absolute bottom-12 right-6 text-xl font-bold">🐍</span>
+                            <span class="absolute bottom-5 left-1/2 -translate-x-6 text-xl font-bold">😰</span>
+                            <span class="absolute bottom-12 left-6 text-xl font-bold">📐</span>
+                            <span class="absolute top-12 left-6 text-xl font-bold">⏳</span>
+                        </div>
+
+                        <!-- Centro de la ruleta -->
+                        <button onclick="girarRuleta()" id="btnCentroRuleta" class="absolute z-10 w-16 h-16 rounded-full bg-white border-4 border-texto-oscuro font-display font-bold text-xs text-texto-oscuro shadow-md hover:scale-110 transition-transform cursor-pointer">
+                            ¡GIRAR!
+                        </button>
+                    </div>
+
+                    <!-- Resultado de la ruleta -->
+                    <div id="resultadoRuleta" class="w-full mt-6 bg-white rounded-2xl p-5 border-2 border-amber-200 text-left shadow-xs">
+                        <p id="fraseBloqueo" class="font-display font-bold text-base sm:text-lg text-coral mb-1.5">
+                            🎯 Tocá el botón para girar la ruleta...
+                        </p>
+                        <p id="solucionBloqueo" class="text-texto-suave text-sm sm:text-base font-medium leading-relaxed">
+                            Cada bloqueo tiene su truco. ¡Probá qué te toca!
+                        </p>
+                    </div>
+
+                    <button onclick="girarRuleta()" id="btnGirarRuleta" class="mt-5 w-full sm:w-auto bg-coral hover:bg-coral-dark text-white font-display font-bold text-base px-7 py-3 rounded-2xl shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+                        🎡 ¡Girar la ruleta!
                     </button>
-                    <button onclick="siguienteReto()" class="bg-amber-300 hover:bg-amber-200 text-texto-oscuro font-display font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer">
-                        🎲 Otro desafío
-                    </button>
+                </div>
+
+                <!-- HERRAMIENTA 2: MINI-CONSOLA DE PYTHON EDITABLE -->
+                <div class="bg-[#1E222A] text-gray-100 border-4 border-sky-400/70 rounded-3xl p-7 sm:p-8 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-rose-500"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+                                <span class="font-mono text-xs text-gray-400 ml-2">mi_primer_codigo.py</span>
+                            </div>
+                            <span class="bg-sky-500/20 text-sky-300 font-mono text-xs font-bold px-2.5 py-1 rounded-lg border border-sky-400/30">
+                                Python 3 🐍
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-white mb-1">
+                            💻 Probá tu primer código en vivo
+                        </h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Cambiá el nombre o las notas adentro del código y tocá <strong class="text-emerald-400">Ejecutar</strong>:
+                        </p>
+
+                        <!-- Editor de código editable -->
+                        <div class="bg-[#14171D] rounded-2xl p-4 border border-gray-700 font-mono text-sm leading-relaxed">
+                            <label for="editorPython" class="sr-only">Editor de código Python</label>
+                            <textarea id="editorPython" rows="6" spellcheck="false" class="w-full bg-transparent text-emerald-300 focus:outline-none resize-none leading-relaxed">nombre = "Lucas"
+nota1 = 6
+nota2 = 9
+
+promedio = (nota1 + nota2) / 2
+print(f"¡Hola {nombre}! Tu promedio es {promedio}")</textarea>
+                        </div>
+
+                        <!-- Botones de acción de la consola -->
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <button onclick="ejecutarPythonSimulado()" class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-display font-bold text-sm sm:text-base px-5 py-2.5 rounded-xl shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex items-center gap-2">
+                                ▶ Ejecutar código
+                            </button>
+                            <button onclick="resetearPython()" class="bg-gray-700 hover:bg-gray-600 text-gray-200 font-mono text-xs font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                                ↺ Reiniciar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Salida de la terminal -->
+                    <div class="mt-5 bg-black/50 rounded-2xl p-4 border border-gray-700/80 font-mono text-sm">
+                        <div class="text-xs text-gray-400 mb-1">Salida en consola:</div>
+                        <div id="salidaPython" class="text-amber-300 font-bold min-h-[44px] flex items-center">
+                            >>> ¡Hola Lucas! Tu promedio es 7.5 🎉 (¡Vas re bien!)
+                        </div>
+                    </div>
                 </div>
 
             </div>
+
+            <!-- Desafío rápido existente (ahora más compacto debajo) -->
+            <div class="bg-texto-oscuro text-white rounded-3xl p-7 sm:p-9 shadow-lg border-4 border-amber-300 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <span class="bg-coral text-white font-mono text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Acertijo Express ⚗️
+                    </span>
+                    <span id="categoriaReto" class="font-mono text-xs text-amber-300 font-bold">
+                        #FísicaDivertida 🌕
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-2">
+                        <p id="preguntaReto" class="font-mono text-base sm:text-lg text-amber-100 leading-relaxed">
+                            Si tirás una pluma y un martillo al mismo tiempo en la Luna (donde no hay aire), ¿cuál llega primero al suelo? 🔨🪶
+                        </p>
+                        <div id="cajaRespuesta" class="hidden mt-4 bg-emerald-500/20 border border-emerald-400/50 rounded-2xl p-4 text-emerald-200 font-medium text-sm sm:text-base">
+                            <strong class="text-emerald-300">💡 Respuesta:</strong> <span id="textoRespuesta">¡Llegan exactamente al mismo tiempo! Sin resistencia del aire, la gravedad acelera todos los objetos por igual sin importar su masa (lo comprobó el Apolo 15 en 1971).</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap md:flex-col gap-3 justify-end">
+                        <button onclick="mostrarRespuestaReto()" id="btnVerRespuesta" class="bg-emerald-400 hover:bg-emerald-300 text-texto-oscuro font-display font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer text-center">
+                            👀 Ver respuesta
+                        </button>
+                        <button onclick="siguienteReto()" class="bg-amber-300 hover:bg-amber-200 text-texto-oscuro font-display font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer text-center">
+                            🎲 Otro acertijo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -573,26 +702,39 @@
     <section id="faq" class="bg-lila-pastel/60 py-20 px-6 border-t border-purple-100">
         <div class="max-w-5xl mx-auto">
 
-            <!-- Testimonios / Experiencias -->
+            <!-- Testimonios / Experiencias 100% reales -->
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="font-display text-3xl sm:text-4xl font-bold text-texto-oscuro mb-3">
                     Lo que dicen en La Aulita 💬
                 </h2>
                 <p class="text-texto-suave font-semibold text-base">
-                    Pequeños logros que nos llenan de orgullo clase a clase.
+                    Mensajes reales de familias y alumnos que pasaron por nuestras clases.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
                 <div class="bg-white p-6 rounded-3xl shadow-sm border-2 border-purple-200/60 flex flex-col justify-between">
                     <p class="text-texto-suave text-sm sm:text-base font-medium italic mb-4">
-                        "Estamos muy satisfechos con cómo le explicás a L. porque realmente entiende los ejercicios. Cada vez que vuelve a casa me cuenta y me explica a mí lo que estudió, ¡y yo le digo 'sí, sí' sin entender nada! 😂 "
+                        "Estamos muy satisfechos con cómo le explicás a L. porque realmente entiende los ejercicios. Cada vez que vuelve a casa me cuenta y me explica a mí lo que estudió, ¡y yo le digo 'sí, sí' sin entender nada! 😂"
                     </p>
                     <div class="flex items-center gap-3">
                         <span class="text-2xl bg-amarillo-pastel p-2 rounded-full">🌟</span>
                         <div>
-                            <p class="font-display font-bold text-sm text-texto-oscuro">Elizabeth V.</p>
-                            <p class="text-xs text-texto-suave font-semibold">Mamá de alumno de Secundaria</p>
+                            <p class="font-display font-bold text-sm text-texto-oscuro">Mamá de L.</p>
+                            <p class="text-xs text-texto-suave font-semibold">Familia de La Aulita</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-2 border-purple-200/60 flex flex-col justify-between">
+                    <p class="text-texto-suave text-sm sm:text-base font-medium italic mb-4">
+                        "Gracias a vos se puso al día con Matemática y Física. ¡Ya terminó 5° año sin llevarse ninguna materia, aprobó todas! 🎉"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl bg-menta-pastel p-2 rounded-full">🎓</span>
+                        <div>
+                            <p class="font-display font-bold text-sm text-texto-oscuro">Familia de 5° Año</p>
+                            <p class="text-xs text-texto-suave font-semibold">Secundaria • Matemática y Física</p>
                         </div>
                     </div>
                 </div>
@@ -602,22 +744,10 @@
                         "¡Hola Gime! Aprobé Matemática y F. también, ¡gracias por ayudarme! 🙌"
                     </p>
                     <div class="flex items-center gap-3">
-                        <span class="text-2xl bg-celeste-pastel p-2 rounded-full">🐍</span>
+                        <span class="text-2xl bg-celeste-pastel p-2 rounded-full">👯‍♂️</span>
                         <div>
-                            <p class="font-display font-bold text-sm text-texto-oscuro">J.</p>
-                            <p class="text-xs text-texto-suave font-semibold">Estudiante de Secundaria</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl shadow-sm border-2 border-purple-200/60 flex flex-col justify-between">
-                    <p class="text-texto-suave text-sm sm:text-base font-medium italic mb-4">
-                        "Gracias a vos se puso al día con Matemática y Física. ¡Ya terminó 5° año sin llevarse ninguna materia, aprobó todas! 🎉"                    </p>
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl bg-menta-pastel p-2 rounded-full">🎓</span>
-                        <div>
-                            <p class="font-display font-bold text-sm text-texto-oscuro">Cecilia M.</p>
-                            <p class="text-xs text-texto-suave font-semibold">Mamá de alumna de Secundaria</p>
+                            <p class="font-display font-bold text-sm text-texto-oscuro">Alumno de La Aulita</p>
+                            <p class="text-xs text-texto-suave font-semibold">Clases compartidas • Matemática</p>
                         </div>
                     </div>
                 </div>
@@ -729,7 +859,7 @@
         <span class="hidden sm:inline text-sm">¿Tenés dudas? ¡Escribime!</span>
     </a>
 
-    <!-- Scripts interactivos (Caos de fórmulas + Mini-retos) -->
+    <!-- Scripts interactivos -->
     <script>
         // 1. Caos interactivo al hacer clic en la portada
         const simbolosCaos = [
@@ -761,7 +891,99 @@
             }
         });
 
-        // 2. Mini-retos interactivos de Física, Matemática y Python
+        // 2. Ruleta de Bloqueos de Estudio
+        const bloqueosEstudio = [
+            {
+                frase: "😵‍💫 \"Leo el enunciado y no entiendo ni por dónde arrancar\"",
+                solucion: "En La Aulita lo traducimos al español: sacamos primero los datos limpios, hacemos un dibujito de la situación y recién ahí elegimos la fórmula."
+            },
+            {
+                frase: "➕➖ \"Hago todo bien pero me mezclo los signos y despejes\"",
+                solucion: "Armamos un semáforo de colores para los signos y practicamos pasos cortos de verificación para que nunca más se te escape un menos."
+            },
+            {
+                frase: "🐍 \"El código tira SyntaxError y no sé dónde está el fallo\"",
+                solucion: "Aprendemos a leer los errores de Python sin miedo: revisamos línea por línea juntos y probamos el código por partes hasta que corra perfecto."
+            },
+            {
+                frase: "😰 \"En casa me sale todo, pero en la prueba me quedo en blanco\"",
+                solucion: "Hacemos simulacros de examen con reloj y te doy una hoja de ruta con los 3 primeros pasos para destrabar cualquier ejercicio apenas te dan la hoja."
+            },
+            {
+                frase: "📐 \"Tengo mil fórmulas de Física y no sé cuál usar\"",
+                solucion: "En vez de memorizar como loro, armamos un mapa mental según qué te pide el problema (velocidad, fuerza, energía) para elegirla al toque."
+            },
+            {
+                frase: "⏳ \"Rindo en pocos días y tengo la carpeta atrasada\"",
+                solucion: "Priorizamos lo que más toman: dividimos los temas en bloques cortos y atacamos directo los ejercicios tipo parcial."
+            }
+        ];
+
+        let anguloRuletaActual = 0;
+        let girandoRuleta = false;
+
+        function girarRuleta() {
+            if (girandoRuleta) return;
+            girandoRuleta = true;
+
+            const disco = document.getElementById("ruletaDisco");
+            const fraseEl = document.getElementById("fraseBloqueo");
+            const solEl = document.getElementById("solucionBloqueo");
+
+            fraseEl.textContent = "🎡 Girando...";
+            solEl.textContent = "Buscando tu bloqueo de estudio...";
+
+            const vueltasExtra = 1440 + Math.floor(Math.random() * 360);
+            anguloRuletaActual += vueltasExtra;
+            disco.style.transform = `rotate(${anguloRuletaActual}deg)`;
+
+            setTimeout(() => {
+                const indiceElegido = Math.floor(Math.random() * bloqueosEstudio.length);
+                fraseEl.textContent = bloqueosEstudio[indiceElegido].frase;
+                solEl.textContent = "💡 Cómo lo resolvemos: " + bloqueosEstudio[indiceElegido].solucion;
+                girandoRuleta = false;
+            }, 4000);
+        }
+
+        // 3. Mini-consola Python interactiva
+        const codigoPythonBase = `nombre = "Lucas"
+nota1 = 6
+nota2 = 9
+
+promedio = (nota1 + nota2) / 2
+print(f"¡Hola {nombre}! Tu promedio es {promedio}")`;
+
+        function ejecutarPythonSimulado() {
+            const codigo = document.getElementById("editorPython").value;
+            const salida = document.getElementById("salidaPython");
+
+            const matchNombre = codigo.match(/nombre\s*=\s*["']([^"']*)["']/);
+            const matchNota1 = codigo.match(/nota1\s*=\s*(-?\d+(\.\d+)?)/);
+            const matchNota2 = codigo.match(/nota2\s*=\s*(-?\d+(\.\d+)?)/);
+
+            if (!matchNombre || !matchNota1 || !matchNota2) {
+                salida.innerHTML = `<span class="text-rose-400">⚠️ SyntaxError: ¡Fijate de mantener las comillas en el nombre y números válidos en nota1 y nota2!</span>`;
+                return;
+            }
+
+            const nombre = matchNombre[1] || "Estudiante";
+            const n1 = parseFloat(matchNota1[1]);
+            const n2 = parseFloat(matchNota2[1]);
+            const prom = Math.round(((n1 + n2) / 2) * 100) / 100;
+
+            let emoji = "🎉 (¡Vas re bien!)";
+            if (prom < 6) emoji = "📚 (¡Tranqui, en La Aulita lo levantamos!)";
+            else if (prom >= 9) emoji = "🚀 (¡Nivel crack!)";
+
+            salida.innerHTML = `<span class="text-amber-300">>>> ¡Hola ${nombre}! Tu promedio es ${prom} ${emoji}</span>`;
+        }
+
+        function resetearPython() {
+            document.getElementById("editorPython").value = codigoPythonBase;
+            ejecutarPythonSimulado();
+        }
+
+        // 4. Acertijos rápidos de Física, Matemática y Python
         const retosAulita = [
             {
                 categoria: "#FísicaDivertida 🌕",
