@@ -599,7 +599,7 @@
                     </button>
                 </div>
 
-                <!-- HERRAMIENTA 2: MINI-CONSOLA DE PYTHON EDITABLE -->
+<!-- HERRAMIENTA 2: MINI-CONSOLA DE PYTHON EDITABLE (ORÁCULO DEL PARCIAL) -->
                 <div class="bg-[#1E222A] text-gray-100 border-4 border-sky-400/70 rounded-3xl p-7 sm:p-8 shadow-xl flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -607,7 +607,7 @@
                                 <span class="w-3.5 h-3.5 rounded-full bg-rose-500"></span>
                                 <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
                                 <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
-                                <span class="font-mono text-xs text-gray-400 ml-2">mi_primer_codigo.py</span>
+                                <span class="font-mono text-xs text-gray-400 ml-2">oraculo_examen.py</span>
                             </div>
                             <span class="bg-sky-500/20 text-sky-300 font-mono text-xs font-bold px-2.5 py-1 rounded-lg border border-sky-400/30">
                                 Python 3 🐍
@@ -615,21 +615,22 @@
                         </div>
 
                         <h3 class="font-display text-2xl font-bold text-white mb-1">
-                            💻 Probá tu primer código en vivo
+                            🔮 Oráculo del Examen en Python
                         </h3>
                         <p class="text-gray-300 text-sm mb-4">
-                            Cambiá el nombre o las notas adentro del código y tocá <strong class="text-emerald-400">Ejecutar</strong>:
+                            Editá tus variables reales (horas de sueño, mates y estudio) y tocá <strong class="text-emerald-400">Ejecutar</strong>:
                         </p>
 
                         <!-- Editor de código editable -->
-                        <div class="bg-[#14171D] rounded-2xl p-4 border border-gray-700 font-mono text-sm leading-relaxed">
+                        <div class="bg-[#14171D] rounded-2xl p-4 border border-gray-700 font-mono text-xs sm:text-sm leading-relaxed">
                             <label for="editorPython" class="sr-only">Editor de código Python</label>
-                            <textarea id="editorPython" rows="6" spellcheck="false" class="w-full bg-transparent text-emerald-300 focus:outline-none resize-none leading-relaxed">nombre = "Lucas"
-nota1 = 6
-nota2 = 9
+                            <textarea id="editorPython" rows="7" spellcheck="false" class="w-full bg-transparent text-emerald-300 focus:outline-none resize-none leading-relaxed">alumno = "Lucas"
+horas_sueno = 4
+mates = 8
+estudiaste = False  # Probá cambiar a True
 
-promedio = (nota1 + nota2) / 2
-print(f"¡Hola {nombre}! Tu promedio es {promedio}")</textarea>
+chances = (horas_sueno * 8) + (mates * 3) + (40 if estudiaste else 0)
+print(f"Analizando a {alumno}... Chances de aprobar: {chances}%")</textarea>
                         </div>
 
                         <!-- Botones de acción de la consola -->
@@ -644,15 +645,14 @@ print(f"¡Hola {nombre}! Tu promedio es {promedio}")</textarea>
                     </div>
 
                     <!-- Salida de la terminal -->
-                    <div class="mt-5 bg-black/50 rounded-2xl p-4 border border-gray-700/80 font-mono text-sm">
-                        <div class="text-xs text-gray-400 mb-1">Salida en consola:</div>
-                        <div id="salidaPython" class="text-amber-300 font-bold min-h-[44px] flex items-center">
-                            >>> ¡Hola Lucas! Tu promedio es 7.5 🎉 (¡Vas re bien!)
+                    <div class="mt-5 bg-black/60 rounded-2xl p-4 border border-gray-700/80 font-mono text-xs sm:text-sm">
+                        <div class="text-xs text-gray-400 mb-1.5">Salida en consola:</div>
+                        <div id="salidaPython" class="text-amber-300 font-bold leading-relaxed">
+                            >>> Analizando a Lucas... Chances: 56% 🧉<br>
+                            <span class="text-sky-300 font-normal">Diagnóstico: Sobrevivís a base de cafeína y yerba, pero venite a La Aulita antes de que sea tarde 😅</span>
                         </div>
                     </div>
                 </div>
-
-            </div>
 
             <!-- Acertijo Express -->
             <div class="bg-texto-oscuro text-white rounded-3xl p-7 sm:p-9 shadow-lg border-4 border-amber-300 relative overflow-hidden">
@@ -945,37 +945,53 @@ print(f"¡Hola {nombre}! Tu promedio es {promedio}")</textarea>
             }, 4000);
         }
 
-        // 3. Mini-consola Python interactiva
-        const codigoPythonBase = `nombre = "Lucas"
-nota1 = 6
-nota2 = 9
+        // 3. Mini-consola Python interactiva (Oráculo del Examen)
+        const codigoPythonBase = `alumno = "Lucas"
+horas_sueno = 4
+mates = 8
+estudiaste = False  # Probá cambiar a True
 
-promedio = (nota1 + nota2) / 2
-print(f"¡Hola {nombre}! Tu promedio es {promedio}")`;
+chances = (horas_sueno * 8) + (mates * 3) + (40 if estudiaste else 0)
+print(f"Analizando a {alumno}... Chances de aprobar: {chances}%")`;
 
         function ejecutarPythonSimulado() {
             const codigo = document.getElementById("editorPython").value;
             const salida = document.getElementById("salidaPython");
 
-            const matchNombre = codigo.match(/nombre\s*=\s*["']([^"']*)["']/);
-            const matchNota1 = codigo.match(/nota1\s*=\s*(-?\d+(\.\d+)?)/);
-            const matchNota2 = codigo.match(/nota2\s*=\s*(-?\d+(\.\d+)?)/);
+            const matchAlumno = codigo.match(/alumno\s*=\s*["']([^"']*)["']/);
+            const matchSueno = codigo.match(/horas_sueno\s*=\s*(-?\d+(\.\d+)?)/);
+            const matchMates = codigo.match(/mates\s*=\s*(-?\d+(\.\d+)?)/);
+            const matchEstudio = codigo.match(/estudiaste\s*=\s*(True|False)/i);
 
-            if (!matchNombre || !matchNota1 || !matchNota2) {
-                salida.innerHTML = `<span class="text-rose-400">⚠️ SyntaxError: ¡Fijate de mantener las comillas en el nombre y números válidos en nota1 y nota2!</span>`;
+            if (!matchAlumno || !matchSueno || !matchMates || !matchEstudio) {
+                salida.innerHTML = `<span class="text-rose-400">💥 SyntaxError en tu código: ¡Fijate que alumno tenga comillas, los números estén bien y estudiaste diga True o False (con mayúscula)!</span>`;
                 return;
             }
 
-            const nombre = matchNombre[1] || "Estudiante";
-            const n1 = parseFloat(matchNota1[1]);
-            const n2 = parseFloat(matchNota2[1]);
-            const prom = Math.round(((n1 + n2) / 2) * 100) / 100;
+            const alumno = matchAlumno[1] || "Estudiante";
+            const sueno = parseFloat(matchSueno[1]);
+            const mates = parseFloat(matchMates[1]);
+            const estudio = matchEstudio[1].toLowerCase() === "true";
 
-            let emoji = "🎉 (¡Vas re bien!)";
-            if (prom < 6) emoji = "📚 (¡Tranqui, en La Aulita lo levantamos!)";
-            else if (prom >= 9) emoji = "🚀 (¡Nivel crack!)";
+            let chances = Math.round((sueno * 8) + (mates * 3) + (estudio ? 40 : 0));
+            chances = Math.max(1, Math.min(100, chances)); // Tope entre 1% y 100%
 
-            salida.innerHTML = `<span class="text-amber-300">>>> ¡Hola ${nombre}! Tu promedio es ${prom} ${emoji}</span>`;
+            let diagnostico = "";
+            if (mates > 15) {
+                diagnostico = `⚡ ¡Alerta! Con ${mates} mates vas a ver las ecuaciones en 4D. ¡Aflojale a la yerba y dormí un poco!`;
+            } else if (sueno <= 2 && !estudio) {
+                diagnostico = `🧟 Modo zombie activado (${sueno} hs de sueño y sin estudiar). ¡Agendá turno urgente en La Aulita!`;
+            } else if (!estudio) {
+                diagnostico = `🙏 Confiando 100% en la suerte y ${mates} mates... ¡Un repasito con Gime te salva las papas!`;
+            } else if (chances >= 90) {
+                diagnostico = `🏆 ¡Nivel Einstein! Dormiste bien y estudiaste: vas a explicar vos el tema en clase.`;
+            } else if (chances >= 65) {
+                diagnostico = `🚀 ¡Vas re bien! Con un par de ejercicios de práctica la rompés toda.`;
+            } else {
+                diagnostico = `🧉 Sobrevivís a base de yerba, pero venite a La Aulita para asegurar ese aprobado 😅`;
+            }
+
+            salida.innerHTML = `>>> Analizando a <span class="text-emerald-300">${alumno}</span>... Chances de aprobar: <span class="text-white underline">${chances}%</span><br><span class="text-sky-300 font-normal">${diagnostico}</span>`;
         }
 
         function resetearPython() {
