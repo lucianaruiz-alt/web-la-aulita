@@ -794,6 +794,12 @@ print(f"Analizando a {alumno}... Chances de aprobar: {chances}%")</textarea>
             <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-lg border-2 border-amber-300 max-w-lg mx-auto">
                 <div class="space-y-4 text-left">
                     <div>
+                        <label class="block text-sm font-bold text-texto-oscuro mb-1">Tu nombre</label>
+                        <input type="text" id="wa-nombre" placeholder="Ej: Sofi"
+                               class="w-full rounded-xl border-2 border-amber-200/70 px-4 py-3 text-sm font-medium text-texto-oscuro focus:outline-none focus:border-amber-400">
+                    </div>
+
+                    <div>
                         <label class="block text-sm font-bold text-texto-oscuro mb-1">¿Qué modalidad preferís?</label>
                         <select id="wa-modalidad" class="w-full rounded-xl border-2 border-amber-200/70 px-4 py-3 text-sm font-medium text-texto-oscuro focus:outline-none focus:border-amber-400">
                             <option value="Virtual (Meet o Zoom)">💻 Virtual (Meet o Zoom)</option>
@@ -823,14 +829,15 @@ print(f"Analizando a {alumno}... Chances de aprobar: {chances}%")</textarea>
     <script>
     function enviarWhatsApp() {
         const telefono = "5493547661629";
+        const nombre = document.getElementById("wa-nombre").value.trim();
         const modalidad = document.getElementById("wa-modalidad").value;
         const turno = document.getElementById("wa-turno").value;
-        const mensaje = `¡Hola Gime! 👋 Quería consultar si seguís teniendo disponibilidad para una clase ${modalidad}, preferentemente ${turno}.`;
+        const saludo = nombre ? `¡Hola Gime! Soy ${nombre} 👋` : `¡Hola Gime! 👋`;
+        const mensaje = `${saludo} Quería consultar si seguís teniendo disponibilidad para una clase ${modalidad}, preferentemente ${turno}.`;
         const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
         window.open(url, "_blank");
     }
     </script>
-
     <!-- Pie de página sencillo -->
     <footer class="bg-crema py-10 text-center text-sm text-texto-suave font-semibold border-t border-gray-100">
         <p>Hecho con cariño para <span class="text-coral font-bold">La Aulita</span> • Profe Gime ✏️⚛️🐍</p>
